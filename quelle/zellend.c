@@ -26,7 +26,7 @@
 #define ORDNER "/tmp/zellen"
 #define DATEI  ORDNER "/werte.json"
 #define NEU    ORDNER "/werte.neu"
-#define BUCH_ORDNER "/rw_data/zellen" /* ausserhalb von IONIQ Tools, uebersteht dessen Updates und Entfernen */
+#define BUCH_ORDNER "/rw_data/zellen" /* ausserhalb von IONIQ Tools, uebersteht Updates; zellen-entfernen.sh loescht es */
 #define BUCH_DATEI  BUCH_ORDNER "/tagebuch.csv"
 #define BUCH_ZEIGEN ORDNER "/tagebuch.csv"
 

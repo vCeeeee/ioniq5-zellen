@@ -68,7 +68,17 @@ rm $P/zellen-tagebuch.csv; mount -o remount,ro $P
 ist "Installer mit schreibgeschuetztem Stick" "$(sh /installieren.sh | tee /tmp/i2 | grep -c 'auf den Stick gesichert') $(gleich /tagebuch.csv $P/zellen-tagebuch.csv)" '1 gleich'
 grep RESULT /tmp/i1 /tmp/i2
 sh /entfernen.sh
-ist "nach dem Entfernen: Tagebuch da, Programm weg" "$(gleich /tagebuch.csv /rw_data/zellen/tagebuch.csv) $(ls $I/addons | wc -l) $(ps | grep -c '[z]ellend')" 'gleich 0 0'
+reste() { echo "$(ls -d /rw_data/zellen /tmp/zellen 2>/dev/null | wc -l) $(ls -A $I/addons | wc -l) $(ps | grep -c '[z]ellend')"; }
+ist "nach dem Entfernen alles weg (Ordner, Kachel, Programm)" "$(reste)" '0 0 0'
+ist "Sicherung auf dem Stick bleibt" "$(gleich /tagebuch.csv $P/zellen-tagebuch.csv)" gleich
+ist "nochmal entfernen" "$(sh /entfernen.sh)" 'RESULT: Zellen ist nicht installiert.'
+mkdir -p /rw_data/zellen; cp /tagebuch.csv /rw_data/zellen/
+sh /entfernen.sh; ist "nur das Tagebuch war uebrig" "$(reste)" '0 0 0'
+# Ein Leseprogramm, das beim Beenden erst nach 2 Sekunden sichert
+sh /installieren.sh >/dev/null; pkill -x zellend; sleep 1
+printf '#!/bin/busybox sh\ntrap "sleep 2; mkdir -p /rw_data/zellen; echo spaet > /rw_data/zellen/tagebuch.csv; exit" TERM\nwhile :; do sleep 1; done\n' > $I/addons/zellen/zellend
+sh $I/addons/zellen/run.sh start; sleep 1; ist "langsames Leseprogramm laeuft" "$(ps | grep -c '[z]ellend')" 1
+sh /entfernen.sh; sleep 3; ist "spaetes Sichern bringt nichts zurueck" "$(reste)" '0 0 0'
 umount $P; rm -rf /rw_data/zellen; neu leer.img 8192; rein leer.img $P rw; mkdir $P/zellen-addon; cp -r /addon $P/zellen-addon/zellen
 ist "erste Installation, nichts da" "$(sh /installieren.sh | tee /tmp/i3 | grep -c -E 'zurueckgeholt|gesichert')" 0
 grep RESULT /tmp/i3

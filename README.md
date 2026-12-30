@@ -36,8 +36,8 @@ Für jeden Tag, an dem das Auto an ist, entsteht eine Zeile. Links antippen, was
 
 - **Unterschied in Ruhe** ist der Wert zum Vergleichen: Er zählt nur, wenn höchstens 5 A fließen. Beim Fahren und Laden gehen die Zellen immer auseinander.
 - **Auf USB** schreibt das ganze Tagebuch als `zellen-tagebuch.csv` auf den eingesteckten Stick. Steht dort „Gesichert“, kann der Stick heraus. Die Datei öffnet sich direkt in Excel.
-- Das Tagebuch liegt in `/rw_data/zellen/tagebuch.csv` und damit außerhalb von IONIQ Tools. Es bleibt beim Aktualisieren und beim Entfernen der Kachel erhalten.
-- Der Installer sichert es zusätzlich auf den Stick. Fehlt es im Auto, etwa nach einem Werksreset, holt er es vom Stick zurück.
+- Im Auto liegt das Tagebuch in `/rw_data/zellen/tagebuch.csv`. Beim **Aktualisieren** bleibt es erhalten, beim **Entfernen** der Kachel wird es mitgelöscht. Zum Aufheben vorher „Auf USB“ drücken.
+- Der Installer sichert es zusätzlich auf den Stick. Fehlt es im Auto, etwa nach einem Werksreset oder nach dem Entfernen, holt er es vom Stick zurück. Für einen leeren Neuanfang vorher `zellen-tagebuch.csv` vom Stick löschen.
 
 ## Voraussetzungen
 
@@ -61,7 +61,7 @@ Entwickelt und getestet an **einem** Auto: Ioniq 5 mit 58 kWh (144 Zellen in Rei
 
 **Aktualisieren** geht genauso; ob ein Neustart nötig ist, sagt der Installer am Ende. Er prüft vorher alle Prüfsummen und stellt den alten Stand wieder her, wenn das Leseprogramm nicht startet.
 
-**Entfernen:** `zellen-entfernen.sh` auf demselben Weg starten, danach neu starten.
+**Entfernen:** `zellen-entfernen.sh` auf demselben Weg starten, danach neu starten. Das löscht die Kachel und das Tagebuch im Auto; Dateien auf dem Stick bleiben. Wird stattdessen IONIQ Tools selbst deinstalliert, bleibt das Tagebuch liegen, bis dieses Skript läuft.
 
 ## Gut zu wissen
 

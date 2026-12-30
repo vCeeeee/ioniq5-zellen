@@ -1,9 +1,9 @@
 #!/bin/sh
 # Installiert die Kachel "Zellen" als Add-on fuer IONIQ Tools.
 # Starten: IONIQ Control -> Werkzeuge & Logs -> USB-Skript -> zellen-installieren.sh -> Als root starten
-# Aendert nur /rw_data/ioniqapp/addons/zellen; das Akku-Tagebuch in /rw_data/zellen bleibt immer erhalten und wird
+# Aendert nur /rw_data/ioniqapp/addons/zellen; das Akku-Tagebuch in /rw_data/zellen bleibt dabei erhalten und wird
 # als zellen-tagebuch.csv auf den Stick gesichert. Fehlt es auf dem Geraet, kommt es vom Stick zurueck.
-# Entfernen: zellen-entfernen.sh
+# Entfernen, auch das Tagebuch: zellen-entfernen.sh
 set -u
 PATH=/usr/sbin:/sbin:/usr/bin:/bin:$PATH
 export PATH

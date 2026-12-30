@@ -1,0 +1,5 @@
+__pycache__/
+*.pdb
+*.exe
+# erstes Autobild, nicht mehr benutzt
+quelle/auto-original-1.png

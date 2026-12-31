@@ -68,6 +68,7 @@ Entwickelt und getestet an **einem** Auto: Ioniq 5 mit 58 kWh (144 Zellen in Rei
 - **Die Kachel sendet nichts ins Bordnetz.** Sie hört nur mit und verändert am Auto nichts.
 - Nach dem Einschalten kann kurz „Warte auf Zellwerte“ stehen: Das Auto schickt die Werte erst, wenn sich einer ändert.
 - Einzelne Zellen mit Nummer gibt es nicht. Im Bordnetz stehen nur die niedrigste und die höchste.
+- **Die Akkugröße kommt nicht aus IONIQ Tools.** Das Programm teilt die Packspannung durch die Zellspannung (z. B. 572 V ÷ 3,97 V ≈ 144) und erkennt so von selbst, ob 144, 180 oder 192 Zellen in Reihe liegen — also welcher der drei Ioniq-5-Akkus verbaut ist. Alle Werte liest es direkt vom Bordnetz; IONIQ Tools stellt nur die Kachel und den Zugang bereit.
 - Der SOH stammt aus dem Bordnetz und ist nicht mit einem OBD-Gerät gegengeprüft.
 - Grün oder orange beim Zellunterschied (Grenze 40 mV) ist ein Faustwert, keine Vorgabe von Hyundai.
 - Privates Bastelprojekt, nicht von Hyundai. Einbau auf eigene Gefahr.

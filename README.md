@@ -74,7 +74,7 @@ Entwickelt und getestet an **einem** Auto: Ioniq 5 mit 58 kWh (144 Zellen in Rei
 
 ## Stand
 
-**Fassung 2.6, 30.12.2026.** Im Auto gelaufen ist bisher Fassung 2.2. Seitdem neu und bis jetzt nur am PC geprüft: 1-mV-Werte, SOH, rote Temperatur bei Akkuheizung, Tagebuch und „Auf USB“.
+**Fassung 2.6, 31.12.2026 – im Auto bestätigt.** Installiert, das Tagebuch wird geschrieben und per „Auf USB“ auf den Stick gesichert (erste Zeile: SOH 95 %, Unterschied in Ruhe 5 mV). Noch nicht am echten Auto erprobt: die rote Temperatur bei laufender Akkuheizung und das Zurückholen des Tagebuchs nach einer Neuinstallation.
 
 ## Technik
 
